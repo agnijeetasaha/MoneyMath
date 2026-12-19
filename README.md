@@ -8,17 +8,20 @@ The project brings multiple financial tools together in one place, helping users
 
 ## 🚀 Key Features
 
-MoneyMath includes the following financial tools:
+MoneyMath brings seven financial tools together in one interactive dashboard:
 
-- **Compound Interest Calculator** – Calculate compound interest and understand how investments grow over time.
-- **Simple Interest Calculator** – Calculate interest based on principal, rate, and time.
-- **Loan EMI Calculator** – Estimate monthly loan instalments and total repayment.
-- **SIP Calculator** – Estimate potential returns from Systematic Investment Plans.
-- **FD Calculator** – Calculate estimated Fixed Deposit maturity values.
-- **RD Calculator** – Estimate Recurring Deposit maturity values.
-- **Investment Growth Visualizer** – Explore investment growth through graphical representations.
-- **Monthly Household Budget Calculator** – Track income, expenses, and savings.
-- **Calculation History** – Review previously performed calculations.
+1. **Compound Interest Calculator** – Calculate compound interest and explore how investments grow over time.
+2. **Simple Interest Calculator** – Calculate interest based on the principal amount, interest rate, and time period.
+3. **Loan EMI Calculator** – Estimate monthly loan instalments and understand total repayment amounts.
+4. **SIP Calculator** – Estimate potential returns from regular monthly investments through Systematic Investment Plans.
+5. **Inflation Calculator** – Understand the impact of inflation on purchasing power and the future value of money.
+6. **Monthly Household Budget Calculator** – Organise monthly income, expenses, and savings.
+7. **Investment Growth Visualizer** – Explore investment growth through interactive graphical representations.
+
+**Additional functionality:**
+- Calculation History – Review previously performed calculations.
+- Interactive dashboard with dedicated calculator views.
+- Modern dark-themed user interface.
 
 ## 🛠️ Technologies Used
 

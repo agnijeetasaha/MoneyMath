@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MoneyMath - The Mathematics of Money. Financial calculators in one dashboard.">
+  <title>MoneyMath – The Mathematics of Money</title>
+
+  <!-- CSS file (we will create this later) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+
+      <div class="logo">
+        <span class="logo-icon">₹</span>
+        <div class="logo-text">
+          <h1 class="logo-title">MoneyMath</h1>
+          <p class="logo-tagline">The Mathematics of Money</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        
+<ul class="nav-list">
+  <li class="nav-item">
+    <a href="#compound-interest" class="nav-link">Compound Interest</a>
+  </li>
+  <li class="nav-item">
+    <a href="#simple-interest" class="nav-link">Simple Interest</a>
+  </li>
+  <li class="nav-item">
+    <a href="#ci-vs-si" class="nav-link">CI vs SI Comparison</a>
+  </li>
+  <li class="nav-item">
+    <a href="#sip-calculator" class="nav-link">SIP Calculator</a>
+  </li>
+  <li class="nav-item">
+    <a href="#loan-emi" class="nav-link">Loan EMI</a>
+  </li>
+  <li class="nav-item">
+    <a href="#inflation-calculator" class="nav-link">Inflation Calculator</a>
+  </li>
+  <li class="nav-item">
+    <a href="#roi-calculator" class="nav-link">ROI Calculator</a>
+  </li>
+  <li class="nav-item">
+    <a href="#budget-calculator" class="nav-link">Budget Calculator</a>
+  </li>
+  <li class="nav-item">
+    <a href="#growth-visualizer" class="nav-link">Growth Visualizer</a>
+  </li>
+</ul>
+
+      </nav>
+
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+
+      <div id="dashboard-content">
+
+      <!-- Welcome section -->
+       
+      <header class="welcome-section">
+        <h2 class="welcome-title">Welcome to MoneyMath</h2>
+        <p class="welcome-text">
+          Understand how your money grows, shrinks and compounds over time.
+          Pick a calculator below to get started.
+        </p>
+      </header> 
+     
+
+      <!-- Seven financial calculator modules -->
+<section class="modules-section" aria-labelledby="modules-heading">
+  <h2 id="modules-heading" class="section-title">Calculators</h2>
+
+  <div class="modules-grid">
+
+    <article class="module-card" id="compound-interest">
+      <h3 class="module-title">Compound Interest</h3>
+      <p class="module-description">See how interest earned on interest grows your money faster.</p>
+      <a href="#" class="module-button" onclick="openCompoundCalculator(); return false;">Open Calculator</a>
+    </article>
+
+    <article class="module-card" id="simple-interest">
+      <h3 class="module-title">Simple Interest</h3>
+      <p class="module-description">Calculate interest earned on your initial investment.</p>
+      <a href="#" class="module-button" onclick="openSimpleInterestCalculator(); return false;">Open Calculator</a>
+    </article>
+
+    <article class="module-card" id="ci-vs-si">
+      <h3 class="module-title">CI vs SI Comparison</h3>
+      <p class="module-description">Compare simple and compound interest side by side.</p>
+      <a href="#" class="module-button" onclick="openComparisonCalculator(); return false;">Compare Now</a>
+    </article>
+
+    <article class="module-card" id="sip-calculator">
+      <h3 class="module-title">SIP Calculator</h3>
+      <p class="module-description">Estimate the future value of regular monthly investments.</p>
+      <a href="#" class="module-button"
+         onclick="openSIPCalculator(); return false;">
+          Open Calculator
+      </a>
+    </article>
+
+    <article class="module-card" id="loan-emi">
+      <h3 class="module-title">Loan EMI</h3>
+      <p class="module-description">Calculate monthly instalments and total loan interest.</p>
+      <a href="#" class="module-button"
+         onclick="openLoanEMICalculator(); return false;">
+         Open Calculator
+      </a>
+    </article>
+
+    <article class="module-card" id="inflation-calculator">
+      <h3 class="module-title">Inflation Calculator</h3>
+      <p class="module-description">Understand how inflation affects purchasing power.</p>
+      <a href="#" class="module-button"
+   onclick="openInflationCalculator(); return false;">
+    Open Calculator
+</a>
+    </article>
+
+    <article class="module-card" id="roi-calculator">
+      <h3 class="module-title">ROI Calculator</h3>
+      <p class="module-description">Calculate the percentage return on your investment.</p>
+      
+      <a href="#" class="module-button"
+         onclick="openROICalculator(); return false;">
+         Open Calculator
+      </a>
+
+    </article>
+
+    <article class="module-card" id="budget-calculator">
+      <h3 class="module-title">Budget Calculator</h3>
+      <p class="module-description">Track income, expenses and monthly savings.</p>
+      <a href="#" class="module-button"
+   onclick="openBudgetCalculator(); return false;">
+    Open Calculator
+</a>
+    </article>
+    
+    <article class="module-card" id="growth-visualizer">
+      <h3 class="module-title">Growth Visualizer</h3>
+      <p class="module-description">Explore investment growth through interactive graphs.</p>
+      <button type="button" class="module-button"
+        onclick="openGrowthVisualizer()">
+        View Graph
+      </button>
+    </article>
+
+  </div>
+</section>
+</div>
+
+          
+    <!-- Compound Interest Calculator View -->
+<div class="calculator-view" id="compound-interest-view">
+
+  <!-- Back to Dashboard Button -->
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <!-- Compound Interest Calculator -->
+  <section class="calculator-section" id="compound-interest-calculator">
+
+    <h2>Compound Interest Calculator</h2>
+    <p>Calculate how your investment grows over time.</p>
+
+    <form id="compound-interest-form">
+
+      <label for="principal">Initial Investment (₹)</label>
+      <input type="number" id="principal" min="1" step="any" required>
+
+      <label for="rate">Annual Interest Rate (%)</label>
+      <input type="number" id="rate" min="0" step="any" required>
+
+      <label for="time">Time Period (Years)</label>
+      <input type="number" id="time" min="0.01" step="any" required>
+
+      <label for="frequency">Compounding Frequency</label>
+
+      <select id="frequency" name="frequency" required>
+        <option value="1" selected>Yearly</option>
+        <option value="2">Half-yearly</option>
+        <option value="4">Quarterly</option>
+        <option value="12">Monthly</option>
+        <option value="365">Daily</option>
+      </select>
+
+      <button type="submit">Calculate Returns</button>
+
+    </form>
+
+    <div id="compound-results" aria-live="polite">
+      <h3>Results</h3>
+      <p>Future Value: <span id="future-value">₹0</span></p>
+      <p>Interest Earned: <span id="interest-earned">₹0</span></p>
+    </div>
+
+
+    <!-- Compound Interest History -->
+    <section class="history-section" id="compound-history-section">
+
+      <div class="history-header">
+        <h3>Calculation History</h3>
+        <button type="button"
+                class="clear-history-button"
+                onclick="clearHistory('ci')">
+          Clear History
+        </button>
+      </div>
+
+      <div id="compound-history-list" class="history-list">
+        <p class="empty-history">Your previous calculations will appear here.</p>
+      </div>
+
+    </section>
+
+
+  </section>
+
+</div>
+
+
+<!-- Simple Interest Calculator View -->
+<div class="calculator-view" id="simple-interest-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>Simple Interest Calculator</h2>
+    <p>Calculate the interest earned on your initial investment.</p>
+
+    <form id="simple-interest-form">
+
+      <label for="si-principal">Principal Amount (₹)</label>
+      <input type="number" id="si-principal" min="1" step="any" required>
+
+      <label for="si-rate">Annual Interest Rate (%)</label>
+      <input type="number" id="si-rate" min="0" step="any" required>
+
+      <label for="si-time">Time Period (Years)</label>
+      <input type="number" id="si-time" min="0.01" step="any" required>
+
+      <button type="submit">Calculate Interest</button>
+
+    </form>
+
+    <div id="simple-interest-results" aria-live="polite">
+      <h3>Results</h3>
+      <p>Simple Interest: <span id="si-interest">₹0</span></p>
+      <p>Total Amount: <span id="si-total">₹0</span></p>
+    </div>
+
+    <!-- Simple Interest History -->
+<section class="history-section" id="simple-interest-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('si')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="simple-interest-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+  </section>
+
+</div>
+
+
+<!-- Simple Interest vs Compound Interest Comparison View -->
+ 
+<div class="calculator-view" id="ci-vs-si-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>Simple Interest vs Compound Interest</h2>
+    <p>Compare how your money grows under both interest methods.</p>
+
+    <form id="comparison-form">
+
+      <label for="compare-principal">Principal Amount (₹)</label>
+      <input type="number" id="compare-principal" min="1" step="any" required>
+
+      <label for="compare-rate">Annual Interest Rate (%)</label>
+      <input type="number" id="compare-rate" min="0" step="any" required>
+
+      <label for="compare-time">Time Period (Years)</label>
+      <input type="number" id="compare-time" min="0.01" step="any" required>
+
+      <label for="compare-frequency">Compounding Frequency</label>
+      <select id="compare-frequency" required>
+        <option value="1">Yearly</option>
+        <option value="2">Half-yearly</option>
+        <option value="4">Quarterly</option>
+        <option value="12" selected>Monthly</option>
+        <option value="365">Daily</option>
+      </select>
+
+      <button type="submit">Compare Interest</button>
+
+    </form>
+
+    <div id="comparison-results" aria-live="polite">
+
+      <h3>Comparison Results</h3>
+
+      <p>Simple Interest: <span id="compare-si">₹0</span></p>
+
+      <p>Compound Interest: <span id="compare-ci">₹0</span></p>
+
+      <p>Simple Interest Total: <span id="compare-si-total">₹0</span></p>
+
+      <p>Compound Interest Total: <span id="compare-ci-total">₹0</span></p>
+
+      <p>Difference: <span id="compare-difference">₹0</span></p>
+
+    </div>
+
+    <!-- CI vs SI History -->
+<section class="history-section" id="comparison-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('comparison')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="comparison-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+
+  </section>
+
+</div>
+
+
+<!-- SIP Calculator View -->
+<div class="calculator-view" id="sip-calculator-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>SIP Calculator</h2>
+    <p>Estimate how your regular monthly investments can grow over time.</p>
+
+    <form id="sip-form">
+
+      <label for="sip-monthly">Monthly Investment (₹)</label>
+      <input type="number" id="sip-monthly" min="1" step="any" required>
+
+      <label for="sip-rate">Expected Annual Return (%)</label>
+      <input type="number" id="sip-rate" min="0" step="any" required>
+
+      <label for="sip-time">Investment Period (Years)</label>
+      <input type="number" id="sip-time" min="1" step="any" required>
+
+      <button type="submit">Calculate SIP Returns</button>
+
+    </form>
+
+    <div id="sip-results" aria-live="polite">
+
+      <h3>Investment Results</h3>
+
+      <p>Total Investment: <span id="sip-invested">₹0</span></p>
+
+      <p>Estimated Returns: <span id="sip-returns">₹0</span></p>
+
+      <p>Future Value: <span id="sip-future-value">₹0</span></p>
+
+    </div>
+
+    <!-- SIP History -->
+<section class="history-section" id="sip-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('sip')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="sip-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+  </section>
+
+</div>
+
+
+<!-- Loan EMI Calculator View -->
+<div class="calculator-view" id="loan-emi-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>Loan EMI Calculator</h2>
+    <p>Calculate your monthly loan instalment and repayment amount.</p>
+
+    <form id="emi-form">
+
+      <label for="emi-principal">Loan Amount (₹)</label>
+      <input type="number" id="emi-principal" min="1" step="any" required>
+
+      <label for="emi-rate">Annual Interest Rate (%)</label>
+      <input type="number" id="emi-rate" min="0" step="any" required>
+
+      <label for="emi-time">Loan Tenure (Years)</label>
+      <input type="number" id="emi-time" min="0.01" step="any" required>
+
+      <button type="submit">Calculate EMI</button>
+
+    </form>
+
+    <div id="emi-results" aria-live="polite">
+
+      <h3>Loan Repayment Summary</h3>
+
+      <p>Monthly EMI: <span id="emi-monthly">₹0</span></p>
+
+      <p>Total Interest: <span id="emi-interest">₹0</span></p>
+
+      <p>Total Repayment: <span id="emi-total">₹0</span></p>
+
+    </div>
+
+    <!-- Loan EMI History -->
+<section class="history-section" id="emi-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('emi')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="emi-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+  </section>
+
+</div>
+
+
+<!-- Inflation Calculator View -->
+<div class="calculator-view" id="inflation-calculator-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>Inflation Calculator</h2>
+    <p>Understand how inflation changes the purchasing power of money.</p>
+
+    <form id="inflation-form">
+
+      <label for="inflation-amount">Current Amount (₹)</label>
+      <input type="number" id="inflation-amount" min="1" step="any" required>
+
+      <label for="inflation-rate">Annual Inflation Rate (%)</label>
+      <input type="number" id="inflation-rate" min="0" step="any" required>
+
+      <label for="inflation-time">Time Period (Years)</label>
+      <input type="number" id="inflation-time" min="0.01" step="any" required>
+
+      <button type="submit">Calculate Inflation</button>
+
+    </form>
+
+    <div id="inflation-results" aria-live="polite">
+
+      <h3>Inflation Results</h3>
+
+      <p>Future Cost: <span id="inflation-future">₹0</span></p>
+
+      <p>Purchasing Power: <span id="inflation-purchasing-power">₹0</span></p>
+
+      <p>Value Lost: <span id="inflation-value-lost">₹0</span></p>
+
+    </div>
+
+    <!-- Inflation History -->
+<section class="history-section" id="inflation-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('inflation')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="inflation-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+
+  </section>
+
+</div>
+
+
+<!-- ROI Calculator View -->
+<div class="calculator-view" id="roi-calculator-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>ROI Calculator</h2>
+    <p>Measure the percentage return on your investment.</p>
+
+    <form id="roi-form">
+
+      <label for="roi-investment">Initial Investment (₹)</label>
+      <input type="number" id="roi-investment" min="0.01" step="any" required>
+
+      <label for="roi-final-value">Final Investment Value (₹)</label>
+      <input type="number" id="roi-final-value" min="0" step="any" required>
+
+      <button type="submit">Calculate ROI</button>
+
+    </form>
+
+    <div id="roi-results" aria-live="polite">
+
+      <h3>Investment Results</h3>
+
+      <p>Net Profit / Loss: <span id="roi-profit">₹0</span></p>
+
+      <p>Return on Investment: <span id="roi-percentage">0%</span></p>
+
+      <p>Investment Status: <span id="roi-status">Not calculated</span></p>
+
+    </div>
+
+    <!-- ROI History -->
+<section class="history-section" id="roi-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('roi')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="roi-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+
+  </section>
+
+</div>
+
+
+
+<!-- Monthly Household Budget Calculator -->
+<div class="calculator-view" id="budget-calculator-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>Monthly Household Budget</h2>
+    <p>Track your family's monthly income, expenses and savings.</p>
+
+    <form id="budget-form">
+
+      <h3>Monthly Income</h3>
+
+      <label for="budget-income">Total Monthly Household Income (₹)</label>
+      <input type="number" id="budget-income" min="0" step="any"
+             placeholder="Enter monthly income" required>
+
+      <h3>Monthly Expenses</h3>
+
+      <label for="budget-rent">Rent / House EMI (₹)</label>
+      <input type="number" id="budget-rent" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-groceries">Groceries (₹)</label>
+      <input type="number" id="budget-groceries" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-utilities">Electricity & Water Bills (₹)</label>
+      <input type="number" id="budget-utilities" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-internet">Internet & Mobile Bills (₹)</label>
+      <input type="number" id="budget-internet" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-transport">Transportation (₹)</label>
+      <input type="number" id="budget-transport" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-education">Education (₹)</label>
+      <input type="number" id="budget-education" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-healthcare">Healthcare (₹)</label>
+      <input type="number" id="budget-healthcare" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-shopping">Shopping (₹)</label>
+      <input type="number" id="budget-shopping" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-entertainment">Entertainment (₹)</label>
+      <input type="number" id="budget-entertainment" min="0" step="any"
+             placeholder="Enter amount">
+
+      <label for="budget-other">Other Expenses (₹)</label>
+      <input type="number" id="budget-other" min="0" step="any"
+             placeholder="Enter amount">
+
+      <button type="submit">Calculate Monthly Budget</button>
+
+    </form>
+
+    <div id="budget-results" aria-live="polite">
+
+      <h3>Monthly Budget Summary</h3>
+
+      <p>Total Income: <span id="budget-total-income">₹0</span></p>
+
+      <p>Total Expenses: <span id="budget-total-expenses">₹0</span></p>
+
+      <p>Remaining Balance: <span id="budget-balance">₹0</span></p>
+
+      <p>Savings Percentage: <span id="budget-savings">0%</span></p>
+
+    </div>
+
+    <!-- Budget History -->
+<section class="history-section" id="budget-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('budget')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="budget-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+
+  </section>
+
+</div>
+
+
+
+<!-- Growth Visualizer View -->
+<div class="calculator-view" id="growth-visualizer-view">
+
+  <button class="back-button" onclick="showDashboard()">
+    ← Back to Dashboard
+  </button>
+
+  <section class="calculator-section">
+
+    <h2>Investment Growth Visualizer</h2>
+    <p>Explore how your investment could grow over time.</p>
+
+    <form id="growth-form">
+
+      <label for="growth-principal">Initial Investment (₹)</label>
+      <input type="number" id="growth-principal" min="1" step="any" required>
+
+      <label for="growth-rate">Expected Annual Return (%)</label>
+      <input type="number" id="growth-rate" min="0" step="any" required>
+
+      <label for="growth-time">Investment Period (Years)</label>
+      <input type="number" id="growth-time" min="1" max="100" step="1" required>
+
+      <label for="growth-frequency">Compounding Frequency</label>
+      <select id="growth-frequency" required>
+        <option value="1">Yearly</option>
+        <option value="2">Half-yearly</option>
+        <option value="4">Quarterly</option>
+        <option value="12" selected>Monthly</option>
+      </select>
+
+      <button type="submit">Visualize Growth</button>
+
+    </form>
+
+    <div id="growth-results" aria-live="polite">
+
+      <h3>Growth Summary</h3>
+
+      <p>Initial Investment: <span id="growth-invested">₹0</span></p>
+
+      <p>Estimated Returns: <span id="growth-returns">₹0</span></p>
+
+      <p>Future Value: <span id="growth-future-value">₹0</span></p>
+
+    </div>
+
+    <div class="chart-container" id="growth-chart-container">
+
+      <h3>Investment Growth Over Time</h3>
+
+      <canvas id="growth-chart"></canvas>
+
+    </div>
+    
+    <!-- Growth Visualizer History -->
+<section class="history-section" id="growth-history-section">
+
+  <div class="history-header">
+    <h3>Calculation History</h3>
+    <button type="button"
+            class="clear-history-button"
+            onclick="clearHistory('growth')">
+      Clear History
+    </button>
+  </div>
+
+  <div id="growth-history-list" class="history-list">
+    <p class="empty-history">Your previous calculations will appear here.</p>
+  </div>
+
+</section>
+
+  </section>
+
+</div>
+
+</main>
+
+  </div>
+
+  <!-- JavaScript file (we will create this later) -->
+  <script src="script.js"></script>
+</body>
+</html>

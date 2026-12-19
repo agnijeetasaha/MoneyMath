@@ -2078,3 +2078,28 @@ button.module-button:hover {
         font-size: 16px;
     }
 }
+
+/* Mobile History Panel Fix */
+@media (max-width: 600px) {
+
+  .history-section {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    padding: 14px;
+  }
+
+  .history-section * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .history-section p,
+  .history-section span,
+  .history-section div {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+}
